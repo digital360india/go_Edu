@@ -66,14 +66,14 @@ export default function RootLayout({ children }) {
           <FooterLinks />
         </Authprovider>
         <div className="fixed bottom-4 left-4 z-50">
-          <Link href="tel:+9557695360" aria-label="Phone">
+          <Link href="tel:+9068159991" aria-label="Phone">
             <button className="bg-blue-500 text-white p-3 rounded-full shadow-lg hover:bg-blue-600">
               <FaPhoneAlt className="text-2xl" />
             </button>
           </Link>
         </div>
         <div className="fixed bottom-4 right-4 z-50">
-          <Link href="https://wa.me/9557695360" aria-label="WhatsApp">
+          <Link href="https://wa.me/9068159991" aria-label="WhatsApp">
             <button className="bg-green-500 text-white p-3 rounded-full shadow-lg hover:bg-green-600">
               <FaWhatsapp className="text-3xl" />
             </button>

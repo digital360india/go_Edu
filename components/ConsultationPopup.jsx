@@ -80,8 +80,24 @@ export default function ConsultationPopup({ setClose }) {
         },
       );
 
+      const res = await axios.post(
+        "http://localhost:3000/api/leads",
+        {
+          studentName: formData.name,
+          mobileNumber: formData.phone,
+          sourceWebsite: "Goedu - Get Consultation Popup",
+          email: formData.email,
+          grade: formData.classes,
+        },
+        {
+          headers: {
+            "x-api-key": process.env.NEXT_PUBLIC_LEADS_API_KEY,
+          },
+        },
+      );
+
       toast.success("Form Submitted Successfully!");
-      
+
       setFormData({
         name: "",
         email: "",
@@ -89,7 +105,6 @@ export default function ConsultationPopup({ setClose }) {
         classes: "",
         source: "Goedu - https://www.goedu.in/",
       });
-
     } catch (error) {
       if (axios.isAxiosError(error)) {
         console.error(error.response?.status);

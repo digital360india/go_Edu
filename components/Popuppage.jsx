@@ -49,7 +49,7 @@ export default function TailwindPopupForm() {
     setFormData({ ...formData, [name]: value });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async(e) => {
     e.preventDefault();
 
     const templateParams = {
@@ -61,6 +61,22 @@ export default function TailwindPopupForm() {
       mode: formData.mode,
       slot: formData.slot,
     };
+
+    const res = await axios.post(
+        "http://localhost:3000/api/leads",
+        {
+          studentName: formData.name,
+          mobileNumber: formData.phone,
+          sourceWebsite: "Goedu - Get Consultation Popup",
+          email: formData.email,
+          grade: formData.classes,
+        },
+        {
+          headers: {
+            "x-api-key": process.env.NEXT_PUBLIC_LEADS_API_KEY,
+          },
+        },
+      );
 
     emailjs
       .send(
